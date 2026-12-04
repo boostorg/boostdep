@@ -110,6 +110,7 @@ graph_parallel:
   boost/graph/distributed/detail/dijkstra_shortest_paths.hpp
   boost/graph/distributed/detail/filtered_queue.hpp
   boost/graph/distributed/detail/mpi_process_group.ipp
+  boost/graph/distributed/detail/property_serialize.hpp
   boost/graph/distributed/detail/queue.ipp
   boost/graph/distributed/detail/remote_update_set.hpp
   boost/graph/distributed/detail/tag_allocator.hpp
@@ -145,6 +146,7 @@ graph_parallel:
   boost/graph/parallel/process_group.hpp
   boost/graph/parallel/properties.hpp
   boost/graph/parallel/simple_trigger.hpp
+  boost/graph/use_mpi.hpp
 integer:
   boost/integer_fwd.hpp
   boost/integer_traits.hpp
@@ -249,6 +251,7 @@ serialization:
   boost/archive/detail/polymorphic_iarchive_route.hpp
   boost/archive/detail/polymorphic_oarchive_route.hpp
   boost/archive/detail/register_archive.hpp
+  boost/archive/detail/stream_position_message.hpp
   boost/archive/detail/utf8_codecvt_facet.hpp
   boost/archive/dinkumware.hpp
   boost/archive/impl/archive_serializer_map.ipp
