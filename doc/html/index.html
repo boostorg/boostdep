@@ -5,6 +5,7 @@
 <link rel="stylesheet" href="../../../../doc/src/boostbook.css" type="text/css">
 <meta name="generator" content="DocBook XSL Stylesheets V1.78.1">
 <link rel="home" href="index.html" title="Boostdep">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
 <table cellpadding="2" width="100%"><tr>
@@ -64,6 +65,7 @@
 <dt><span class="section"><a href="index.html#boostdep.reference.header">--header</a></span></dt>
 <dt><span class="section"><a href="index.html#boostdep.reference.test">--test</a></span></dt>
 <dt><span class="section"><a href="index.html#boostdep.reference.cmake">--cmake</a></span></dt>
+<dt><span class="section"><a href="index.html#boostdep.reference.b2">--b2</a></span></dt>
 <dt><span class="section"><a href="index.html#boostdep.reference.pkgconfig">--pkgconfig</a></span></dt>
 <dt><span class="section"><a href="index.html#boostdep.reference.subset_for">--subset-for</a></span></dt>
 <dt><span class="section"><a href="index.html#boostdep.reference.brief">--brief</a></span></dt>
@@ -343,6 +345,7 @@ nothing added to commit but untracked files present (use "git add" to track)
     boostdep [options] [--header] &lt;header&gt;
     boostdep --test &lt;module&gt;
     boostdep --cmake &lt;module&gt;
+    boostdep --b2 &lt;module&gt;
     boostdep --pkgconfig &lt;module&gt; &lt;version&gt; [&lt;var&gt;=&lt;value&gt;] [&lt;var&gt;=&lt;value&gt;]...
     boostdep [options] --subset-for &lt;directory&gt;
     boostdep --brief &lt;module&gt;
@@ -611,6 +614,7 @@ FOR /f %%i IN (%OUTDIR%\list-modules.txt) DO %BOOSTDEP% --html-title "Dependency
 <dt><span class="section"><a href="index.html#boostdep.reference.header">--header</a></span></dt>
 <dt><span class="section"><a href="index.html#boostdep.reference.test">--test</a></span></dt>
 <dt><span class="section"><a href="index.html#boostdep.reference.cmake">--cmake</a></span></dt>
+<dt><span class="section"><a href="index.html#boostdep.reference.b2">--b2</a></span></dt>
 <dt><span class="section"><a href="index.html#boostdep.reference.pkgconfig">--pkgconfig</a></span></dt>
 <dt><span class="section"><a href="index.html#boostdep.reference.subset_for">--subset-for</a></span></dt>
 <dt><span class="section"><a href="index.html#boostdep.reference.brief">--brief</a></span></dt>
@@ -901,6 +905,15 @@ align -&gt; assert config core static_assert throw_exception
 </div>
 <div class="section">
 <div class="titlepage"><div><div><h3 class="title">
+<a name="boostdep.reference.b2"></a><a class="link" href="index.html#boostdep.reference.b2" title="--b2">--b2</a>
+</h3></div></div></div>
+<p>
+        <code class="literal">boostdep --b2 <span class="emphasis"><em>module</em></span></code> generates a
+        <code class="literal">build.jam</code> file for <span class="emphasis"><em>module</em></span>.
+      </p>
+</div>
+<div class="section">
+<div class="titlepage"><div><div><h3 class="title">
 <a name="boostdep.reference.pkgconfig"></a><a class="link" href="index.html#boostdep.reference.pkgconfig" title="--pkgconfig">--pkgconfig</a>
 </h3></div></div></div>
 <p>
@@ -1136,10 +1149,7 @@ config,boost/cstdint.hpp,boost/assert/source_location.hpp
 </div>
 </div>
 </div>
-<table xmlns:rev="http://www.cs.rpi.edu/~gregod/boost/tools/doc/revision" width="100%"><tr>
-<td align="left"><p><small>Last revised: February 10, 2023 at 16:14:02 GMT</small></p></td>
-<td align="right"><div class="copyright-footer"></div></td>
-</tr></table>
+<div class="copyright-footer"></div>
 <hr>
 <div class="spirit-nav"></div>
 </body>

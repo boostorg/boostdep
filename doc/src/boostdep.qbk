@@ -249,6 +249,7 @@ Usage:
     boostdep \[options\] \[--header\] <header>
     boostdep --test <module>
     boostdep --cmake <module>
+    boostdep --b2 <module>
     boostdep --pkgconfig <module> <version> \[<var>=<value>\] \[<var>=<value>\]...
     boostdep \[options\] --subset-for <directory>
     boostdep --brief <module>
@@ -696,6 +697,12 @@ dist/bin/boostdep --test filesystem
 [section --cmake]
 
 [^boostdep --cmake /module/] generates a =CMakeLists.txt= file for /module/.
+
+[endsect]
+
+[section --b2]
+
+[^boostdep --b2 /module/] generates a =build.jam= file for /module/.
 
 [endsect]
 
