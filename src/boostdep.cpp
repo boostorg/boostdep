@@ -193,34 +193,35 @@ struct module_primary_actions
     virtual void from_header( std::string const & header ) = 0;
 };
 
-static fs::path module_include_path( std::string module )
+static fs::path module_subdir( std::string module, std::string const& subdir )
 {
     std::replace( module.begin(), module.end(), '~', '/' );
-    return fs::path( "libs" ) / module / "include";
+    return fs::path( "libs" ) / module / subdir;
 }
 
-static fs::path module_source_path( std::string module )
+static fs::path module_include_path( std::string const& module )
 {
-    std::replace( module.begin(), module.end(), '~', '/' );
-    return fs::path( "libs" ) / module / "src";
+    return module_subdir( module, "include" );
 }
 
-static fs::path module_build_path( std::string module )
+static fs::path module_source_path( std::string const& module )
 {
-    std::replace( module.begin(), module.end(), '~', '/' );
-    return fs::path( "libs" ) / module / "build";
+    return module_subdir( module, "src" );
 }
 
-static fs::path module_test_path( std::string module )
+static fs::path module_build_path( std::string const& module )
 {
-    std::replace( module.begin(), module.end(), '~', '/' );
-    return fs::path( "libs" ) / module / "test";
+    return module_subdir( module, "build" );
 }
 
-static fs::path module_meta_path( std::string module )
+static fs::path module_test_path( std::string const& module )
 {
-    std::replace( module.begin(), module.end(), '~', '/' );
-    return fs::path( "libs" ) / module / "meta";
+    return module_subdir( module, "test" );
+}
+
+static fs::path module_meta_path( std::string const& module )
+{
+    return module_subdir( module, "meta" );
 }
 
 static void scan_module_path( fs::path const & dir, bool remove_prefix, std::map< std::string, std::set< std::string > > & deps, std::map< std::string, std::set< std::string > > & from )
@@ -2882,6 +2883,34 @@ static void output_module_cmake_report( std::string module )
     ;
 }
 
+static bool subdir_has_jamfile( std::string const& module, std::string const& subdir )
+{
+    fs::path path = module_subdir( module, subdir );
+
+    return
+        fs::exists( path / "Jamfile" ) ||
+        fs::exists( path / "Jamfile.v2" ) ||
+        fs::exists( path / "Jamfile.jam" ) ||
+        fs::exists( path / "build.jam" );
+}
+
+static std::string add_if_has_jamfile( std::string const& module, std::string const& subdir )
+{
+    return subdir_has_jamfile( module, subdir )? " " + subdir: "";
+}
+
+static std::string add_if_have_jamfiles( std::string const& module )
+{
+    std::string r;
+
+    r += add_if_has_jamfile( module, "build" );
+    r += add_if_has_jamfile( module, "example" );
+    r += add_if_has_jamfile( module, "examples" );
+    r += add_if_has_jamfile( module, "test" );
+
+    return r;
+}
+
 static void output_module_b2_report( std::string module )
 {
     std::cout <<
@@ -2959,9 +2988,6 @@ static void output_module_b2_report( std::string module )
 
             "explicit\n"
             "    [ alias boost_" << lm << " : build//boost_" << lm << " ]\n"
-            "    [ alias all : boost_" << lm << " build test ]\n"
-            "    ;\n"
-            "\n"
         ;
     }
     else
@@ -2970,11 +2996,15 @@ static void output_module_b2_report( std::string module )
 
             "explicit\n"
             "    [ alias boost_" << lm << " : : : : <include>include <library>$(boost_dependencies) ]\n"
-            "    [ alias all : boost_" << lm << " test ]\n"
-            "    ;\n"
-            "\n"
         ;
     }
+
+    std::cout <<
+
+        "    [ alias all : boost_" << lm << add_if_have_jamfiles( module ) << " ]\n"
+        "    ;\n"
+        "\n"
+    ;
 
     if( compiled || lm == "system" || lm == "container" )
     {
