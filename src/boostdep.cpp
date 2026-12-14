@@ -2937,34 +2937,17 @@ static void output_module_b2_report( std::string module )
     collect_primary_dependencies a2;
     output_module_primary_report( module, a2, true, false );
 
-    std::cout <<
-
-        "constant boost_dependencies :\n"
-    ;
-
-    for( std::set< std::string >::const_iterator i = a1.set_.begin(); i != a1.set_.end(); ++i )
-    {
-        a2.set_.erase( *i );
-
-        std::string m2 = module_cmake_name( *i );
-        std::cout << "    /boost/" << m2 << "//boost_" << m2 << "\n";
-    }
-
-    std::cout <<
-
-        "    ;\n"
-        "\n"
-    ;
-
-    if( compiled )
+    if( !a1.set_.empty() )
     {
         std::cout <<
 
-            "constant boost_dependencies_private :\n"
+            "constant boost_dependencies :\n"
         ;
 
-        for( std::set< std::string >::const_iterator i = a2.set_.begin(); i != a2.set_.end(); ++i )
+        for( std::set< std::string >::const_iterator i = a1.set_.begin(); i != a1.set_.end(); ++i )
         {
+            a2.set_.erase( *i );
+
             std::string m2 = module_cmake_name( *i );
             std::cout << "    /boost/" << m2 << "//boost_" << m2 << "\n";
         }
@@ -2974,6 +2957,49 @@ static void output_module_b2_report( std::string module )
             "    ;\n"
             "\n"
         ;
+    }
+    else
+    {
+        // `constant` doesn't accept an empty list
+
+        std::cout <<
+
+            "# constant boost_dependencies :\n"
+            "#     ;\n"
+            "\n"
+        ;
+    }
+
+    if( compiled )
+    {
+        if( !a2.set_.empty() )
+        {
+            std::cout <<
+
+                "constant boost_dependencies_private :\n"
+            ;
+
+            for( std::set< std::string >::const_iterator i = a2.set_.begin(); i != a2.set_.end(); ++i )
+            {
+                std::string m2 = module_cmake_name( *i );
+                std::cout << "    /boost/" << m2 << "//boost_" << m2 << "\n";
+            }
+
+            std::cout <<
+
+                "    ;\n"
+                "\n"
+            ;
+        }
+        else
+        {
+            std::cout <<
+
+                "# constant boost_dependencies_private :\n"
+                "#     ;\n"
+                "\n"
+            ;
+        }
     }
 
     std::cout <<
