@@ -17,14 +17,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - toolset: gcc-7
-            container: ubuntu:20.04
-            os: ubuntu-latest
-            install: g++-7
-          - toolset: gcc-8
-            container: ubuntu:20.04
-            os: ubuntu-latest
-            install: g++-8
           - toolset: gcc-9
             container: ubuntu:20.04
             os: ubuntu-latest
