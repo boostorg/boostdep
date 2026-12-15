@@ -183,6 +183,8 @@ jobs:
           git submodule update --init libs/assert libs/bind
           cp -r $GITHUB_WORKSPACE/* tools/boostdep
           python3 tools/boostdep/depinst/depinst.py --git_args "--jobs 3" ../tools/boostdep
+          python3 tools/boostdep/depinst/depinst.py --git_args "--jobs 3" -u assert
+          python3 tools/boostdep/depinst/depinst.py --git_args "--jobs 3" -u bind
           ./bootstrap.sh
           ./b2 -d0 headers
 
@@ -235,6 +237,8 @@ jobs:
           git submodule update --init libs/assert libs/bind
           xcopy /s /e /q %GITHUB_WORKSPACE% tools\boostdep\
           python tools/boostdep/depinst/depinst.py --git_args "--jobs 3" ../tools/boostdep
+          python tools/boostdep/depinst/depinst.py --git_args "--jobs 3" -u assert
+          python tools/boostdep/depinst/depinst.py --git_args "--jobs 3" -u bind
           cmd /c bootstrap
           b2 -d0 headers
 
