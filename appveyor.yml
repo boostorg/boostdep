@@ -33,10 +33,7 @@ install:
   - cd ..
   - git clone -b %BOOST_BRANCH% https://github.com/boostorg/boost.git boost-root
   - cd boost-root
-  - git submodule update --init libs/config
-  - git submodule update --init libs/assert
-  - git submodule update --init libs/bind
-  - git submodule update --init libs/core
+  - git submodule update --init libs/assert libs/bind libs/config libs/core libs/throw_exception
   - xcopy /s /e /q %APPVEYOR_BUILD_FOLDER% tools\boostdep\
   - pushd tools\boostdep\test && cmake -E tar xf utf8-test.zip & popd
   - dir tools\boostdep\test

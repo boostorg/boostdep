@@ -172,11 +172,9 @@ jobs:
           cd ..
           git clone -b $BOOST_BRANCH --depth 1 https://github.com/boostorg/boost.git boost-root
           cd boost-root
-          git submodule update --init libs/assert libs/bind
+          git submodule update --init libs/assert libs/bind libs/config libs/core libs/throw_exception
           cp -r $GITHUB_WORKSPACE/* tools/boostdep
           python3 tools/boostdep/depinst/depinst.py --git_args "--jobs 3" ../tools/boostdep
-          python3 tools/boostdep/depinst/depinst.py --git_args "--jobs 3" -u assert
-          python3 tools/boostdep/depinst/depinst.py --git_args "--jobs 3" -u bind
           ./bootstrap.sh
           ./b2 -d0 headers
 
@@ -226,11 +224,9 @@ jobs:
           cd ..
           git clone -b %BOOST_BRANCH% --depth 1 https://github.com/boostorg/boost.git boost-root
           cd boost-root
-          git submodule update --init libs/assert libs/bind
+          git submodule update --init libs/assert libs/bind libs/config libs/core libs/throw_exception
           xcopy /s /e /q %GITHUB_WORKSPACE% tools\boostdep\
           python tools/boostdep/depinst/depinst.py --git_args "--jobs 3" ../tools/boostdep
-          python tools/boostdep/depinst/depinst.py --git_args "--jobs 3" -u assert
-          python tools/boostdep/depinst/depinst.py --git_args "--jobs 3" -u bind
           cmd /c bootstrap
           b2 -d0 headers
 
