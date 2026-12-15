@@ -280,7 +280,12 @@ jobs:
 
   posix-cmake-build:
 
-    runs-on: [ubuntu-20.04, ubuntu-22.04, ubuntu-24.04, macos-15, macos-26]
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-22.04, ubuntu-24.04, ubuntu-26.04, macos-15, macos-26 ]
+
+    runs-on: ${{matrix.os}}
 
     steps:
       - uses: actions/checkout@v7
@@ -292,7 +297,12 @@ jobs:
 
   windows-cmake-build:
 
-    runs-on: [windows-2022, windows-2025]
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ windows-2022, windows-2025 ]
+
+    runs-on: ${{matrix.os}}
 
     steps:
       - uses: actions/checkout@v7
