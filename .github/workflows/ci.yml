@@ -47,6 +47,7 @@ jobs:
             container: ubuntu:26.04
             os: ubuntu-latest
             install: g++-16
+
           - toolset: clang
             compiler: clang++-6.0
             container: ubuntu:20.04
@@ -56,82 +57,99 @@ jobs:
             compiler: clang++-7
             container: ubuntu:20.04
             os: ubuntu-latest
-            install: clang-7
+            stdlib: native,libc++
+            install: clang-7 libc++-7-dev libc++abi-7-dev
           - toolset: clang
             compiler: clang++-8
             container: ubuntu:20.04
             os: ubuntu-latest
-            install: clang-8
+            stdlib: native,libc++
+            install: clang-8 libc++-8-dev libc++abi-8-dev
           - toolset: clang
             compiler: clang++-9
             container: ubuntu:20.04
             os: ubuntu-latest
-            install: clang-9
+            stdlib: native,libc++
+            install: clang-9 libc++-9-dev libc++abi-9-dev
           - toolset: clang
             compiler: clang++-10
             container: ubuntu:20.04
             os: ubuntu-latest
-            install: clang-10
+            stdlib: native,libc++
+            install: clang-10 libc++-10-dev libc++abi-10-dev
           - toolset: clang
             compiler: clang++-11
             container: ubuntu:20.04
             os: ubuntu-latest
-            install: clang-11
+            stdlib: native,libc++
+            install: clang-11 libc++-11-dev libc++abi-11-dev
           - toolset: clang
             compiler: clang++-12
             container: ubuntu:20.04
             os: ubuntu-latest
-            install: clang-12
+            stdlib: native,libc++
+            install: clang-12 libc++-12-dev libc++abi-12-dev
           - toolset: clang
             compiler: clang++-13
             container: ubuntu:22.04
             os: ubuntu-latest
-            install: clang-13
+            stdlib: native,libc++
+            install: clang-13 libc++-13-dev libc++abi-13-dev
           - toolset: clang
             compiler: clang++-14
             container: ubuntu:22.04
             os: ubuntu-latest
-            install: clang-14
+            stdlib: native,libc++
+            install: clang-14 libc++-14-dev libc++abi-14-dev
           - toolset: clang
             compiler: clang++-15
             container: ubuntu:22.04
             os: ubuntu-latest
-            install: clang-15
+            stdlib: native,libc++
+            install: clang-15 libc++-15-dev libc++abi-15-dev
           - toolset: clang
             compiler: clang++-16
             container: ubuntu:24.04
             os: ubuntu-latest
-            install: clang-16
+            stdlib: native,libc++
+            install: clang-16 libc++-16-dev libc++abi-16-dev
           - toolset: clang
             compiler: clang++-17
             container: ubuntu:24.04
             os: ubuntu-latest
-            install: clang-17
+            stdlib: native,libc++
+            install: clang-17 libc++-17-dev libc++abi-17-dev
           - toolset: clang
             compiler: clang++-18
             container: ubuntu:24.04
             os: ubuntu-latest
-            install: clang-18
+            stdlib: native,libc++
+            install: clang-18 libc++-18-dev libc++abi-18-dev
           - toolset: clang
             compiler: clang++-19
             container: ubuntu:24.04
             os: ubuntu-latest
-            install: clang-19
+            stdlib: native,libc++
+            install: clang-19 libc++-19-dev libc++abi-19-dev
           - toolset: clang
             compiler: clang++-20
             container: ubuntu:24.04
             os: ubuntu-latest
-            install: clang-20
+            stdlib: native,libc++
+            install: clang-20 libc++-20-dev libc++abi-20-dev
           - toolset: clang
             compiler: clang++-21
             container: ubuntu:26.04
             os: ubuntu-latest
-            install: clang-21
+            stdlib: native,libc++
+            install: clang-21 libc++-21-dev libc++abi-21-dev
           - toolset: clang
             compiler: clang++-22
             container: ubuntu:26.04
             os: ubuntu-latest
-            install: clang-22
+            stdlib: native,libc++
+            install: clang-22 libc++-22-dev libc++abi-22-dev
+
           - toolset: clang
             os: macos-15
           - toolset: clang
@@ -186,7 +204,7 @@ jobs:
       - name: Run tests
         run: |
           cd ../boost-root
-          ./b2 -j3 tools/boostdep/test toolset=${{matrix.toolset}} variant=debug,release
+          ./b2 -j3 tools/boostdep/test toolset=${{matrix.toolset}} variant=debug,release ${{ matrix.stdlib && format('stdlib={0}', matrix.stdlib) }}
 
   windows:
     strategy:
