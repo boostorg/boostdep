@@ -1,0 +1,8 @@
+Brief dependency report for assert (sources on, tests off):
+
+# Primary dependencies
+
+config
+
+# Secondary dependencies
+

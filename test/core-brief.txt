@@ -1,0 +1,10 @@
+Brief dependency report for core (sources on, tests off):
+
+# Primary dependencies
+
+assert
+config
+throw_exception
+
+# Secondary dependencies
+

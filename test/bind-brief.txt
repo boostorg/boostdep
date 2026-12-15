@@ -1,0 +1,11 @@
+Brief dependency report for bind (sources on, tests off):
+
+# Primary dependencies
+
+config
+core
+
+# Secondary dependencies
+
+assert
+throw_exception
