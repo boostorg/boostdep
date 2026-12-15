@@ -276,13 +276,10 @@ jobs:
 
   posix-cmake-build:
 
-    runs-on: ubuntu-latest
+    runs-on: [ubuntu-20.04, ubuntu-22.04, ubuntu-24.04, macos-15, macos-26]
 
     steps:
       - uses: actions/checkout@v7
-
-      - name: Install packages
-        run: sudo apt-get install libboost-filesystem-dev
 
       - name: Build Boostdep with CMake
         run: |
@@ -291,32 +288,14 @@ jobs:
 
   windows-cmake-build:
 
-    runs-on: windows-latest
+    runs-on: [windows-2022, windows-2025]
 
     steps:
       - uses: actions/checkout@v7
 
-      - name: Install Boost
-        shell: cmd
-        run: |
-          echo GITHUB_REPOSITORY: %GITHUB_REPOSITORY%
-          echo GITHUB_BASE_REF: %GITHUB_BASE_REF%
-          echo GITHUB_REF: %GITHUB_REF%
-          if "%GITHUB_BASE_REF%" == "" set GITHUB_BASE_REF=%GITHUB_REF%
-          set BOOST_BRANCH=develop
-          for /f %%i in ("%GITHUB_BASE_REF%") do if "%%~nxi" == "master" set BOOST_BRANCH=master
-          echo BOOST_BRANCH: %BOOST_BRANCH%
-          cd ..
-          git clone -b %BOOST_BRANCH% --depth 1 https://github.com/boostorg/boost.git boost-root
-          cd boost-root
-          xcopy /s /e /q %GITHUB_WORKSPACE% tools\boostdep\
-          python tools/boostdep/depinst/depinst.py --git_args "--jobs 3" ../tools/boostdep
-          cmd /c bootstrap
-          b2 install
-
       - name: Build Boostdep with CMake
         run: |
-          cmake -S . -B __build__ -DBoost_ROOT=C:/Boost -DCMAKE_INSTALL_PREFIX=C:/usr/local
+          cmake -S . -B __build__ -DCMAKE_INSTALL_PREFIX=C:/usr/local
           cmake --build __build__ --target install --config Release
 
   posix-check-exceptions:
