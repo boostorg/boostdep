@@ -49,23 +49,6 @@ jobs:
             install: g++-16
 
           - toolset: clang
-            compiler: clang++-6.0
-            container: ubuntu:20.04
-            os: ubuntu-latest
-            install: clang-6.0
-          - toolset: clang
-            compiler: clang++-7
-            container: ubuntu:20.04
-            os: ubuntu-latest
-            stdlib: native,libc++
-            install: clang-7 libc++-7-dev libc++abi-7-dev
-          - toolset: clang
-            compiler: clang++-8
-            container: ubuntu:20.04
-            os: ubuntu-latest
-            stdlib: native,libc++
-            install: clang-8 libc++-8-dev libc++abi-8-dev
-          - toolset: clang
             compiler: clang++-9
             container: ubuntu:20.04
             os: ubuntu-latest
